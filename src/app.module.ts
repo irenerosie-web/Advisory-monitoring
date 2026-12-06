@@ -4,13 +4,11 @@ import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProgramsModule } from './programs/programs.module.js';
 import { StudentsModule } from './students/students.module.js';
-import { RemarksController } from './remarks/remarks.controller';
-import { RemarksService } from './remarks/remarks.service';
-import { RemarksModule } from './remarks/remarks.module';
+import { RemarksModule } from './remarks/remarks.module.js';
 
 @Module({
   imports: [PrismaModule, ProgramsModule, StudentsModule, RemarksModule],
-  controllers: [AppController, RemarksController],
-  providers: [AppService, RemarksService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

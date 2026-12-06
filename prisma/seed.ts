@@ -1,55 +1,87 @@
 import 'dotenv/config';
-import { faker } from '@faker-js/faker';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
+import { faker } from '@faker-js/faker';
+import { PrismaClient } from '../generated/prisma/client.js';
 
-async function main() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    throw new Error('DATABASE_URL is not configured');
-  }
-  const adapter = new PrismaPg({ connectionString });
-  const prisma = new PrismaClient({ adapter });
-
-  try {
-    const programsData = [
-      { code: 'BSIT', name: 'BS Information Technology' },
-      { code: 'BSCS', name: 'BS Computer Science' },
-      { code: 'BSIS', name: 'BS Information Systems' },
-    ];
-
-    console.log('Seeding programs...');
-    for (const program of programsData) {
-      await prisma.program.upsert({
-        where: { code: program.code },
-        update: {},
-        create: program,
-      });
-    }
-
-    const programs = await prisma.program.findMany();
-
-    console.log('Seeding students...');
-    for (let index = 0; index < 20; index++) {
-      const randomProgram = programs[Math.floor(Math.random() * programs.length)];
-      await prisma.student.create({
-        data: {
-          studentId: `24-${faker.string.numeric(5)}`,
-          firstName: faker.person.firstName(),
-          lastName: faker.person.lastName(),
-          email: faker.internet.email(),
-          programId: randomProgram.id,
-        },
-      });
-    }
-
-    console.log('Seeding completed successfully.');
-  } finally {
-    await prisma.$disconnect();
-  }
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('DATABASE_URL is not configured');
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+const adapter = new PrismaPg({ connectionString });
+const prisma = new PrismaClient({ adapter });
+
+const programsData = [
+  { name: 'BS Information Technology' },
+  { name: 'BS Computer Science' },
+  { name: 'BS Information Systems' },
+];
+
+const subjectsData = [
+  'Programming 1',
+  'Data Structures',
+  'Database Management',
+  'Web Development',
+  'Networking',
+];
+
+const remarkCategories = ['academic', 'attendance', 'behavior', 'uncategorized'];
+
+async function main() {
+  // Clear old data first (child tables before parent tables)
+  // para dili mag-duplicate kung i-run nimo kaduha ang seed
+  console.log('Clearing old data...');
+  await prisma.remark.deleteMany();
+  await prisma.student.deleteMany();
+  await prisma.adviser.deleteMany();
+  await prisma.subject.deleteMany();
+  await prisma.program.deleteMany();
+
+  console.log('Seeding programs, advisers, and subjects...');
+  const programs = [];
+  for (const data of programsData) {
+    const program = await prisma.program.create({
+      data: {
+        name: data.name,
+        adviser: { create: { name: faker.person.fullName() } },
+        subject: {
+          create: faker.helpers
+            .arrayElements(subjectsData, 3)
+            .map((description) => ({ description })),
+        },
+      },
+    });
+    programs.push(program);
+  }
+
+  console.log('Seeding students and remarks...');
+  for (let i = 0; i < 20; i++) {
+    const program = faker.helpers.arrayElement(programs);
+    await prisma.student.create({
+      data: {
+        name: faker.person.fullName(),
+        programId: program.id,
+        remarks: {
+          create: Array.from(
+            { length: faker.number.int({ min: 0, max: 3 }) },
+            () => ({
+              content: faker.lorem.sentence(),
+              category: faker.helpers.arrayElement(remarkCategories),
+            }),
+          ),
+        },
+      },
+    });
+  }
+
+  console.log('Seeding done.');
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

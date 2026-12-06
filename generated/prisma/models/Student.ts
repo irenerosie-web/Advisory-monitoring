@@ -38,28 +38,19 @@ export type StudentSumAggregateOutputType = {
 
 export type StudentMinAggregateOutputType = {
   id: number | null
-  studentId: string | null
-  firstName: string | null
-  lastName: string | null
-  email: string | null
+  name: string | null
   programId: number | null
 }
 
 export type StudentMaxAggregateOutputType = {
   id: number | null
-  studentId: string | null
-  firstName: string | null
-  lastName: string | null
-  email: string | null
+  name: string | null
   programId: number | null
 }
 
 export type StudentCountAggregateOutputType = {
   id: number
-  studentId: number
-  firstName: number
-  lastName: number
-  email: number
+  name: number
   programId: number
   _all: number
 }
@@ -77,28 +68,19 @@ export type StudentSumAggregateInputType = {
 
 export type StudentMinAggregateInputType = {
   id?: true
-  studentId?: true
-  firstName?: true
-  lastName?: true
-  email?: true
+  name?: true
   programId?: true
 }
 
 export type StudentMaxAggregateInputType = {
   id?: true
-  studentId?: true
-  firstName?: true
-  lastName?: true
-  email?: true
+  name?: true
   programId?: true
 }
 
 export type StudentCountAggregateInputType = {
   id?: true
-  studentId?: true
-  firstName?: true
-  lastName?: true
-  email?: true
+  name?: true
   programId?: true
   _all?: true
 }
@@ -191,10 +173,7 @@ export type StudentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type StudentGroupByOutputType = {
   id: number
-  studentId: string
-  firstName: string
-  lastName: string
-  email: string
+  name: string
   programId: number
   _count: StudentCountAggregateOutputType | null
   _avg: StudentAvgAggregateOutputType | null
@@ -223,43 +202,34 @@ export type StudentWhereInput = {
   OR?: Prisma.StudentWhereInput[]
   NOT?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
   id?: Prisma.IntFilter<"Student"> | number
-  studentId?: Prisma.StringFilter<"Student"> | string
-  firstName?: Prisma.StringFilter<"Student"> | string
-  lastName?: Prisma.StringFilter<"Student"> | string
-  email?: Prisma.StringFilter<"Student"> | string
+  name?: Prisma.StringFilter<"Student"> | string
   programId?: Prisma.IntFilter<"Student"> | number
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
+  remarks?: Prisma.RemarkListRelationFilter
 }
 
 export type StudentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  studentId?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   programId?: Prisma.SortOrder
   program?: Prisma.ProgramOrderByWithRelationInput
+  remarks?: Prisma.RemarkOrderByRelationAggregateInput
 }
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  studentId?: string
   AND?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
   OR?: Prisma.StudentWhereInput[]
   NOT?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
-  firstName?: Prisma.StringFilter<"Student"> | string
-  lastName?: Prisma.StringFilter<"Student"> | string
-  email?: Prisma.StringFilter<"Student"> | string
+  name?: Prisma.StringFilter<"Student"> | string
   programId?: Prisma.IntFilter<"Student"> | number
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
-}, "id" | "studentId">
+  remarks?: Prisma.RemarkListRelationFilter
+}, "id">
 
 export type StudentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  studentId?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   programId?: Prisma.SortOrder
   _count?: Prisma.StudentCountOrderByAggregateInput
   _avg?: Prisma.StudentAvgOrderByAggregateInput
@@ -273,69 +243,49 @@ export type StudentScalarWhereWithAggregatesInput = {
   OR?: Prisma.StudentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.StudentScalarWhereWithAggregatesInput | Prisma.StudentScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Student"> | number
-  studentId?: Prisma.StringWithAggregatesFilter<"Student"> | string
-  firstName?: Prisma.StringWithAggregatesFilter<"Student"> | string
-  lastName?: Prisma.StringWithAggregatesFilter<"Student"> | string
-  email?: Prisma.StringWithAggregatesFilter<"Student"> | string
+  name?: Prisma.StringWithAggregatesFilter<"Student"> | string
   programId?: Prisma.IntWithAggregatesFilter<"Student"> | number
 }
 
 export type StudentCreateInput = {
-  studentId: string
-  firstName: string
-  lastName: string
-  email: string
+  name: string
   program: Prisma.ProgramCreateNestedOneWithoutStudentsInput
+  remarks?: Prisma.RemarkCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateInput = {
   id?: number
-  studentId: string
-  firstName: string
-  lastName: string
-  email: string
+  name: string
   programId: number
+  remarks?: Prisma.RemarkUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUpdateInput = {
-  studentId?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   program?: Prisma.ProgramUpdateOneRequiredWithoutStudentsNestedInput
+  remarks?: Prisma.RemarkUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.IntFieldUpdateOperationsInput | number
+  remarks?: Prisma.RemarkUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyInput = {
   id?: number
-  studentId: string
-  firstName: string
-  lastName: string
-  email: string
+  name: string
   programId: number
 }
 
 export type StudentUpdateManyMutationInput = {
-  studentId?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type StudentUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -351,10 +301,7 @@ export type StudentOrderByRelationAggregateInput = {
 
 export type StudentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  studentId?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   programId?: Prisma.SortOrder
 }
 
@@ -365,25 +312,24 @@ export type StudentAvgOrderByAggregateInput = {
 
 export type StudentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  studentId?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   programId?: Prisma.SortOrder
 }
 
 export type StudentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  studentId?: Prisma.SortOrder
-  firstName?: Prisma.SortOrder
-  lastName?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   programId?: Prisma.SortOrder
 }
 
 export type StudentSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+}
+
+export type StudentScalarRelationFilter = {
+  is?: Prisma.StudentWhereInput
+  isNot?: Prisma.StudentWhereInput
 }
 
 export type StudentCreateNestedManyWithoutProgramInput = {
@@ -428,19 +374,29 @@ export type StudentUncheckedUpdateManyWithoutProgramNestedInput = {
   deleteMany?: Prisma.StudentScalarWhereInput | Prisma.StudentScalarWhereInput[]
 }
 
+export type StudentCreateNestedOneWithoutRemarksInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutRemarksInput, Prisma.StudentUncheckedCreateWithoutRemarksInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutRemarksInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutRemarksNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutRemarksInput, Prisma.StudentUncheckedCreateWithoutRemarksInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutRemarksInput
+  upsert?: Prisma.StudentUpsertWithoutRemarksInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutRemarksInput, Prisma.StudentUpdateWithoutRemarksInput>, Prisma.StudentUncheckedUpdateWithoutRemarksInput>
+}
+
 export type StudentCreateWithoutProgramInput = {
-  studentId: string
-  firstName: string
-  lastName: string
-  email: string
+  name: string
+  remarks?: Prisma.RemarkCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutProgramInput = {
   id?: number
-  studentId: string
-  firstName: string
-  lastName: string
-  email: string
+  name: string
+  remarks?: Prisma.RemarkUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutProgramInput = {
@@ -474,88 +430,134 @@ export type StudentScalarWhereInput = {
   OR?: Prisma.StudentScalarWhereInput[]
   NOT?: Prisma.StudentScalarWhereInput | Prisma.StudentScalarWhereInput[]
   id?: Prisma.IntFilter<"Student"> | number
-  studentId?: Prisma.StringFilter<"Student"> | string
-  firstName?: Prisma.StringFilter<"Student"> | string
-  lastName?: Prisma.StringFilter<"Student"> | string
-  email?: Prisma.StringFilter<"Student"> | string
+  name?: Prisma.StringFilter<"Student"> | string
   programId?: Prisma.IntFilter<"Student"> | number
+}
+
+export type StudentCreateWithoutRemarksInput = {
+  name: string
+  program: Prisma.ProgramCreateNestedOneWithoutStudentsInput
+}
+
+export type StudentUncheckedCreateWithoutRemarksInput = {
+  id?: number
+  name: string
+  programId: number
+}
+
+export type StudentCreateOrConnectWithoutRemarksInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutRemarksInput, Prisma.StudentUncheckedCreateWithoutRemarksInput>
+}
+
+export type StudentUpsertWithoutRemarksInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutRemarksInput, Prisma.StudentUncheckedUpdateWithoutRemarksInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutRemarksInput, Prisma.StudentUncheckedCreateWithoutRemarksInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutRemarksInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutRemarksInput, Prisma.StudentUncheckedUpdateWithoutRemarksInput>
+}
+
+export type StudentUpdateWithoutRemarksInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutStudentsNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutRemarksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type StudentCreateManyProgramInput = {
   id?: number
-  studentId: string
-  firstName: string
-  lastName: string
-  email: string
+  name: string
 }
 
 export type StudentUpdateWithoutProgramInput = {
-  studentId?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.RemarkUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutProgramInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  remarks?: Prisma.RemarkUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateManyWithoutProgramInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.StringFieldUpdateOperationsInput | string
-  lastName?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
+
+/**
+ * Count Type StudentCountOutputType
+ */
+
+export type StudentCountOutputType = {
+  remarks: number
+}
+
+export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  remarks?: boolean | StudentCountOutputTypeCountRemarksArgs
+}
+
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentCountOutputType
+   */
+  select?: Prisma.StudentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountRemarksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RemarkWhereInput
+}
 
 
 export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  studentId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
+  name?: boolean
   programId?: boolean
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  remarks?: boolean | Prisma.Student$remarksArgs<ExtArgs>
+  _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
 export type StudentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  studentId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
+  name?: boolean
   programId?: boolean
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
 export type StudentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  studentId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
+  name?: boolean
   programId?: boolean
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
 export type StudentSelectScalar = {
   id?: boolean
-  studentId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  email?: boolean
+  name?: boolean
   programId?: boolean
 }
 
-export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "firstName" | "lastName" | "email" | "programId", ExtArgs["result"]["student"]>
+export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "programId", ExtArgs["result"]["student"]>
 export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  remarks?: boolean | Prisma.Student$remarksArgs<ExtArgs>
+  _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
@@ -568,13 +570,11 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Student"
   objects: {
     program: Prisma.$ProgramPayload<ExtArgs>
+    remarks: Prisma.$RemarkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    studentId: string
-    firstName: string
-    lastName: string
-    email: string
+    name: string
     programId: number
   }, ExtArgs["result"]["student"]>
   composites: {}
@@ -971,6 +971,7 @@ readonly fields: StudentFieldRefs;
 export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   program<T extends Prisma.ProgramDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramDefaultArgs<ExtArgs>>): Prisma.Prisma__ProgramClient<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  remarks<T extends Prisma.Student$remarksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$remarksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RemarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1001,10 +1002,7 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface StudentFieldRefs {
   readonly id: Prisma.FieldRef<"Student", 'Int'>
-  readonly studentId: Prisma.FieldRef<"Student", 'String'>
-  readonly firstName: Prisma.FieldRef<"Student", 'String'>
-  readonly lastName: Prisma.FieldRef<"Student", 'String'>
-  readonly email: Prisma.FieldRef<"Student", 'String'>
+  readonly name: Prisma.FieldRef<"Student", 'String'>
   readonly programId: Prisma.FieldRef<"Student", 'Int'>
 }
     
@@ -1404,6 +1402,30 @@ export type StudentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Students to delete.
    */
   limit?: number
+}
+
+/**
+ * Student.remarks
+ */
+export type Student$remarksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Remark
+   */
+  select?: Prisma.RemarkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Remark
+   */
+  omit?: Prisma.RemarkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RemarkInclude<ExtArgs> | null
+  where?: Prisma.RemarkWhereInput
+  orderBy?: Prisma.RemarkOrderByWithRelationInput | Prisma.RemarkOrderByWithRelationInput[]
+  cursor?: Prisma.RemarkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RemarkScalarFieldEnum | Prisma.RemarkScalarFieldEnum[]
 }
 
 /**

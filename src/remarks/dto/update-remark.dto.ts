@@ -1,14 +1,12 @@
-import { IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsInt, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
+export class UpdateStudentDto {
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  name?: string;
 
-export class UpdateRemarkDto {  
-   
-    @IsOptional()
-    @IsString()
-    @IsNotEmpty()
-    content: string;
-
-    @IsOptional()
-    @IsString()
-    category?: string;
-} 
+  @IsOptional()
+  @IsInt()
+  programId?: number;
+}

@@ -1,16 +1,13 @@
-import { IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsInt, IsNotEmpty, IsString } from 'class-validator';
 
+export class CreateStudentDto {
+  @IsInt()
+  studentId: number;
 
-export class CreateRemarkDto {  
-    @IsInt() //for studentId, we can use @IsInt() decorator to validate that the value is an integer
-    //wla syay IsNotEmpty becus foreign key man sya
-    studentId: number;
+  @IsString()
+  @IsNotEmpty()
+  name: string;
 
-    @IsString()
-    @IsNotEmpty() 
-    content: string;
-
-    @IsOptional()
-    @IsString()
-    category?: string;
-} 
+  @IsInt()
+  programId: number;
+}

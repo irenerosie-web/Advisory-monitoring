@@ -52,7 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Program: 'Program',
-  Student: 'Student'
+  Student: 'Student',
+  Remark: 'Remark',
+  Adviser: 'Adviser',
+  Subject: 'Subject'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -73,7 +76,6 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const ProgramScalarFieldEnum = {
   id: 'id',
-  code: 'code',
   name: 'name'
 } as const
 
@@ -82,14 +84,40 @@ export type ProgramScalarFieldEnum = (typeof ProgramScalarFieldEnum)[keyof typeo
 
 export const StudentScalarFieldEnum = {
   id: 'id',
-  studentId: 'studentId',
-  firstName: 'firstName',
-  lastName: 'lastName',
-  email: 'email',
+  name: 'name',
   programId: 'programId'
 } as const
 
 export type StudentScalarFieldEnum = (typeof StudentScalarFieldEnum)[keyof typeof StudentScalarFieldEnum]
+
+
+export const RemarkScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  content: 'content',
+  category: 'category',
+  createdAt: 'createdAt'
+} as const
+
+export type RemarkScalarFieldEnum = (typeof RemarkScalarFieldEnum)[keyof typeof RemarkScalarFieldEnum]
+
+
+export const AdviserScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  programId: 'programId'
+} as const
+
+export type AdviserScalarFieldEnum = (typeof AdviserScalarFieldEnum)[keyof typeof AdviserScalarFieldEnum]
+
+
+export const SubjectScalarFieldEnum = {
+  id: 'id',
+  description: 'description',
+  programId: 'programId'
+} as const
+
+export type SubjectScalarFieldEnum = (typeof SubjectScalarFieldEnum)[keyof typeof SubjectScalarFieldEnum]
 
 
 export const SortOrder = {

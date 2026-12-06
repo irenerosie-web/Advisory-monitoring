@@ -9,7 +9,6 @@ export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
-  remark: any;
   constructor() {
     const connectionString = process.env.DATABASE_URL;
     if (!connectionString) {

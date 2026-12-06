@@ -1,53 +1,46 @@
-import { Controller, Get, Param, ParseIntPipe, Post, Body, Patch, Delete, Put} from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  Body,
+  Patch,
+  Delete,
+} from '@nestjs/common';
 import { RemarksService } from './remarks.service';
-import { CreateRemarkDto } from './dto/create-remark.dto';
-import { UpdateRemarkDto } from './dto/update-remark.dto';
+import { CreateStudentDto } from './dto/create-remark.dto';
+import { UpdateStudentDto } from './dto/update-remark.dto';
 
-@Controller('students')
+@Controller()
 export class RemarksController {
-        constructor(
-            private readonly remarksService: RemarksService
-        ){}
-        @Get()
-        getRemarks(){
-            return this.remarksService.getRemarks();
-        }
-        
-        @Get('remarks')
-        getAllRemarksUnscoped(){
-            return this.remarksService.getAllRemarksUnscoped();
-        }
-        
-        @Get(':id/remarks')
-        getAllRemarks(@Param('id', ParseIntPipe) id:number){
-            return this.remarksService.getAllRemarks(id);
-        }
+  constructor(private readonly remarksService: RemarksService) {}
 
-        @Post('remarks')
-        createRemark(@Body() dto:CreateRemarkDto){
-            return this.remarksService.createRemark(dto);
-        }
+  @Get('remarks')
+  getRemarks() {
+    return this.remarksService.getRemarks();
+  }
 
-        @Patch('remarks/:id')
-        updateRemark(
-            @Param('id', ParseIntPipe) id:number,
-            @Body() dto: UpdateRemarkDto,
-        ){
-            return this.remarksService.updateRemark(id, dto);
-        }
+  @Get('students/:id/remarks')
+  getAllRemarks(@Param('id', ParseIntPipe) id: number) {
+    return this.remarksService.getAllRemarks(id);
+  }
 
-        @Put('remarks/:id')
-        updateRemarkPut(
-            @Param('id', ParseIntPipe) id:number,
-            @Body() dto: UpdateRemarkDto,
-        ){
-            return this.remarksService.updateRemark(id, dto);
-        }
-     
+  @Post('remarks')
+  createRemark(@Body() dto: CreateStudentDto) {
+    return this.remarksService.createRemark(dto);
+  }
 
-        @Delete('remarks/:id')
-        deleteRemark(@Param('id', ParseIntPipe) id:number){
-            return this.remarksService.deleteRemark(id);
-        }
+  @Patch('remarks/:id')
+  updateRemark(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateStudentDto,
+  ) {
+    return this.remarksService.updateRemark(id, dto);
+  }
 
+  @Delete('remarks/:id')
+  deleteRemark(@Param('id', ParseIntPipe) id: number) {
+    return this.remarksService.deleteRemark(id);
+  }
 }

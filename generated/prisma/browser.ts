@@ -27,3 +27,18 @@ export type Program = Prisma.ProgramModel
  * 
  */
 export type Student = Prisma.StudentModel
+/**
+ * Model Remark
+ * 
+ */
+export type Remark = Prisma.RemarkModel
+/**
+ * Model Adviser
+ * 
+ */
+export type Adviser = Prisma.AdviserModel
+/**
+ * Model Subject
+ * 
+ */
+export type Subject = Prisma.SubjectModel
